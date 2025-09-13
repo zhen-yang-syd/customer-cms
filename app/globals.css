@@ -1,0 +1,656 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+:root {
+  --radius: 0.625rem;
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.145 0 0);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.145 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.145 0 0);
+  --primary: oklch(0.205 0 0);
+  --primary-foreground: oklch(0.985 0 0);
+  --secondary: oklch(0.97 0 0);
+  --secondary-foreground: oklch(0.205 0 0);
+  --muted: oklch(0.97 0 0);
+  --muted-foreground: oklch(0.556 0 0);
+  --accent: oklch(0.97 0 0);
+  --accent-foreground: oklch(0.205 0 0);
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: oklch(0.922 0 0);
+  --input: oklch(0.922 0 0);
+  --ring: oklch(0.708 0 0);
+  --chart-1: oklch(0.646 0.222 41.116);
+  --chart-2: oklch(0.6 0.118 184.704);
+  --chart-3: oklch(0.398 0.07 227.392);
+  --chart-4: oklch(0.828 0.189 84.429);
+  --chart-5: oklch(0.769 0.188 70.08);
+  --sidebar: oklch(0.985 0 0);
+  --sidebar-foreground: oklch(0.145 0 0);
+  --sidebar-primary: oklch(0.205 0 0);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.97 0 0);
+  --sidebar-accent-foreground: oklch(0.205 0 0);
+  --sidebar-border: oklch(0.922 0 0);
+  --sidebar-ring: oklch(0.708 0 0);
+
+  /* Shadow UI 专用令牌 */
+  --form-input-background-gradient: linear-gradient(0deg, #fff, #f3f5f8);
+  --form-input-shadow: 2px 2px 5px 0 rgba(55, 99, 170, 0.11), -2px -2px 5px 0 #fff;
+  --styled-button-shadow-active: inset 1px 1px 5px 0 rgba(55, 99, 170, 0.11), -1px -1px 5px 0 #fff;
+  --styled-button-background-gradient: linear-gradient(180deg, rgba(169, 163, 194, 0.2) 0%, rgba(169, 163, 194, 0.048) 100%);
+}
+
+.dark {
+  --background: oklch(0.145 0 0);
+  --foreground: oklch(0.985 0 0);
+  --card: oklch(0.205 0 0);
+  --card-foreground: oklch(0.985 0 0);
+  --popover: oklch(0.205 0 0);
+  --popover-foreground: oklch(0.985 0 0);
+  --primary: oklch(0.922 0 0);
+  --primary-foreground: oklch(0.205 0 0);
+  --secondary: oklch(0.269 0 0);
+  --secondary-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.269 0 0);
+  --muted-foreground: oklch(0.708 0 0);
+  --accent: oklch(0.269 0 0);
+  --accent-foreground: oklch(0.985 0 0);
+  --destructive: oklch(0.704 0.191 22.216);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.556 0 0);
+  --chart-1: oklch(0.488 0.243 264.376);
+  --chart-2: oklch(0.696 0.17 162.48);
+  --chart-3: oklch(0.769 0.188 70.08);
+  --chart-4: oklch(0.627 0.265 303.9);
+  --chart-5: oklch(0.645 0.246 16.439);
+  --sidebar: oklch(0.205 0 0);
+  --sidebar-foreground: oklch(0.985 0 0);
+  --sidebar-primary: oklch(0.488 0.243 264.376);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.269 0 0);
+  --sidebar-accent-foreground: oklch(0.985 0 0);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.556 0 0);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-geist-sans), ui-sans-serif, system-ui, -apple-system,
+      "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP",
+      "Yu Gothic", "YuGothic", Meiryo, "Segoe UI", Roboto, "Helvetica Neue",
+      Helvetica, Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
+  }
+}
+
+/* Shadow Box - 容器样式 */
+.shadow-box {
+  outline: none;
+  background: var(--form-input-background-gradient);
+  box-shadow: var(--form-input-shadow);
+  border: 1px solid var(--border);
+  transition: all 0.2s ease;
+}
+
+/* Shadow Button - 按钮样式 */
+.shadow-button {
+  color: black;
+  outline: none;
+  background-image: var(--shadow-button-background-gradient);
+  box-shadow: var(--shadow-button-shadow);
+  --shadow-button-background-gradient: linear-gradient(0deg, #fff, #f3f5f8);
+  --shadow-button-shadow: 2px 2px 5px 0 #3763aa1c, -1px -1px 0px 0 #fff;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border: none;
+  /* 默认尺寸参数 - 符合现代UI标准 */
+  font-size: 0.9375rem;     /* 15px */
+  font-weight: 500;         /* 中等粗细 */
+  padding: 0.6875rem 1rem;  /* 11px 16px */
+  line-height: 1.4;
+  min-height: 2.5rem;       /* 40px */
+  border-radius: 0.5rem;    /* 8px */
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.shadow-button:active {
+  box-shadow: var(--styled-button-shadow-active);
+}
+
+.shadow-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* 按钮尺寸变体 - 继承基础样式 */
+.shadow-button-sm {
+  /* 继承shadow-button所有样式 */
+  color: black;
+  outline: none;
+  background-image: var(--shadow-button-background-gradient);
+  box-shadow: var(--shadow-button-shadow);
+  --shadow-button-background-gradient: linear-gradient(0deg, #fff, #f3f5f8);
+  --shadow-button-shadow: 2px 2px 5px 0 #3763aa1c, -1px -1px 0px 0 #fff;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border: none;
+  /* 小尺寸专用参数 */
+  font-size: 0.875rem;     /* 14px */
+  padding: 0.5rem 0.75rem; /* 8px 12px */
+  line-height: 1.25;
+  min-height: 2rem;        /* 32px */
+}
+
+.shadow-button-sm:active {
+  box-shadow: var(--styled-button-shadow-active);
+}
+
+.shadow-button-sm:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.shadow-button-lg {
+  /* 继承shadow-button所有样式 */
+  color: black;
+  outline: none;
+  background-image: var(--shadow-button-background-gradient);
+  box-shadow: var(--shadow-button-shadow);
+  --shadow-button-background-gradient: linear-gradient(0deg, #fff, #f3f5f8);
+  --shadow-button-shadow: 2px 2px 5px 0 #3763aa1c, -1px -1px 0px 0 #fff;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border: none;
+  /* 大尺寸专用参数 */
+  font-size: 1.125rem;      /* 18px */
+  padding: 1rem 1.5rem;     /* 16px 24px */
+  line-height: 1.5;
+  min-height: 3rem;         /* 48px */
+}
+
+.shadow-button-lg:active {
+  box-shadow: var(--styled-button-shadow-active);
+}
+
+.shadow-button-lg:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* 输入框样式 */
+.shadow-input,
+.shadow-textarea {
+  color: black;
+  outline: none;
+  background-image: var(--shadow-button-background-gradient);
+  box-shadow: var(--shadow-button-shadow);
+  --shadow-button-background-gradient: linear-gradient(0deg, #fff, #f3f5f8);
+  --shadow-button-shadow: 2px 2px 5px 0 #3763aa1c, -1px -1px 0px 0 #fff;
+  transition: all 0.2s ease;
+  border: none;
+  position: relative;
+  /* 默认尺寸参数 - 符合现代UI标准 */
+  font-size: 0.9375rem;     /* 15px */
+  padding: 0.6875rem 1rem;  /* 11px 16px */
+  line-height: 1.4;
+  min-height: 2.5rem;       /* 40px */
+  border-radius: 0.4375rem; /* 7px */
+  width: 100%;
+}
+
+.shadow-textarea {
+  resize: vertical;
+  min-height: 4rem;         /* 64px for textarea */
+  line-height: 1.5;
+}
+
+.shadow-input:focus,
+.shadow-input:active,
+.shadow-textarea:focus,
+.shadow-textarea:active {
+  box-shadow: var(--styled-button-shadow-active);
+  outline: none;
+}
+
+/* 输入框尺寸变体 - 继承基础样式 */
+.shadow-input-sm,
+.shadow-textarea-sm {
+  /* 继承shadow-input所有样式 */
+  color: black;
+  outline: none;
+  background-image: var(--shadow-button-background-gradient);
+  box-shadow: var(--shadow-button-shadow);
+  --shadow-button-background-gradient: linear-gradient(0deg, #fff, #f3f5f8);
+  --shadow-button-shadow: 2px 2px 5px 0 #3763aa1c, -1px -1px 0px 0 #fff;
+  transition: all 0.2s ease;
+  border: none;
+  position: relative;
+  border-radius: 0.375rem;
+  /* 小尺寸专用参数 */
+  font-size: 0.875rem;     /* 14px */
+  padding: 0.5rem 0.75rem; /* 8px 12px */
+  line-height: 1.25;
+  min-height: 2rem;        /* 32px */
+}
+
+.shadow-input-sm:focus,
+.shadow-input-sm:active,
+.shadow-textarea-sm:focus,
+.shadow-textarea-sm:active {
+  box-shadow: var(--styled-button-shadow-active);
+  outline: none;
+}
+
+.shadow-input-lg,
+.shadow-textarea-lg {
+  /* 继承shadow-input所有样式 */
+  color: black;
+  outline: none;
+  background-image: var(--shadow-button-background-gradient);
+  box-shadow: var(--shadow-button-shadow);
+  --shadow-button-background-gradient: linear-gradient(0deg, #fff, #f3f5f8);
+  --shadow-button-shadow: 2px 2px 5px 0 #3763aa1c, -1px -1px 0px 0 #fff;
+  transition: all 0.2s ease;
+  border: none;
+  position: relative;
+  border-radius: 0.5rem;
+  /* 大尺寸专用参数 */
+  font-size: 1.0625rem;     /* 17px */
+  padding: 0.875rem 1.125rem; /* 14px 18px */
+  line-height: 1.5;
+  min-height: 3rem;         /* 48px */
+}
+
+.shadow-input-lg:focus,
+.shadow-input-lg:active,
+.shadow-textarea-lg:focus,
+.shadow-textarea-lg:active {
+  box-shadow: var(--styled-button-shadow-active);
+  outline: none;
+}
+
+/* 选择框样式 */
+.shadow-select {
+  color: black;
+  outline: none;
+  appearance: none !important;
+  -webkit-appearance: none !important;
+  background-image: var(--shadow-button-background-gradient), 
+                    url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="%23666" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>') !important;
+  background-repeat: no-repeat, no-repeat !important;
+  background-position: 0 0, right 12px center !important;
+  background-size: auto, 16px !important;
+  box-shadow: var(--shadow-button-shadow);
+  --shadow-button-background-gradient: linear-gradient(0deg, #fff, #f3f5f8);
+  --shadow-button-shadow: 2px 2px 5px 0 #3763aa1c, -1px -1px 0px 0 #fff;
+  transition: all 0.2s ease;
+  border: none;
+  cursor: pointer;
+  width: 100%;
+  /* 默认尺寸参数 - 符合现代UI标准 */
+  font-size: 0.9375rem;     /* 15px */
+  padding: 0.6875rem 1rem;  /* 11px 16px */
+  padding-right: 2.75rem;   /* 44px - 为下拉箭头留空间 */
+  line-height: 1.4;
+  min-height: 2.5rem;       /* 40px */
+  border-radius: 0.4375rem; /* 7px */
+}
+
+.shadow-select:active,
+.shadow-select:focus {
+  box-shadow: var(--styled-button-shadow-active);
+  outline: none;
+}
+
+/* 选择框尺寸变体 - 继承基础样式 */
+.shadow-select-sm {
+  /* 继承shadow-select所有样式 */
+  color: black;
+  outline: none;
+  appearance: none !important;
+  -webkit-appearance: none !important;
+  background-image: var(--shadow-button-background-gradient), 
+                    url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="%23666" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>') !important;
+  background-repeat: no-repeat, no-repeat !important;
+  background-position: 0 0, right 8px center !important;
+  background-size: auto, 14px !important;
+  box-shadow: var(--shadow-button-shadow);
+  --shadow-button-background-gradient: linear-gradient(0deg, #fff, #f3f5f8);
+  --shadow-button-shadow: 2px 2px 5px 0 #3763aa1c, -1px -1px 0px 0 #fff;
+  transition: all 0.2s ease;
+  border: none;
+  cursor: pointer;
+  width: 100%;
+  /* 小尺寸专用参数 */
+  font-size: 0.875rem;      /* 14px */
+  padding: 0.5rem 0.75rem;  /* 8px 12px */
+  padding-right: 2rem;      /* 32px */
+  line-height: 1.25;
+  min-height: 2rem;         /* 32px */
+  border-radius: 0.375rem;  /* 6px */
+}
+
+.shadow-select-sm:active,
+.shadow-select-sm:focus {
+  box-shadow: var(--styled-button-shadow-active);
+  outline: none;
+}
+
+.shadow-select-lg {
+  /* 继承shadow-select所有样式 */
+  color: black;
+  outline: none;
+  appearance: none !important;
+  -webkit-appearance: none !important;
+  background-image: var(--shadow-button-background-gradient), 
+                    url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="%23666" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>') !important;
+  background-repeat: no-repeat, no-repeat !important;
+  background-position: 0 0, right 16px center !important;
+  background-size: auto, 18px !important;
+  box-shadow: var(--shadow-button-shadow);
+  --shadow-button-background-gradient: linear-gradient(0deg, #fff, #f3f5f8);
+  --shadow-button-shadow: 2px 2px 5px 0 #3763aa1c, -1px -1px 0px 0 #fff;
+  transition: all 0.2s ease;
+  border: none;
+  cursor: pointer;
+  width: 100%;
+  /* 大尺寸专用参数 */
+  font-size: 1.0625rem;      /* 17px */
+  padding: 0.875rem 1.125rem; /* 14px 18px */
+  padding-right: 3rem;       /* 48px */
+  line-height: 1.5;
+  min-height: 3rem;          /* 48px */
+  border-radius: 0.5rem;     /* 8px */
+}
+
+.shadow-select-lg:active,
+.shadow-select-lg:focus {
+  box-shadow: var(--styled-button-shadow-active);
+  outline: none;
+}
+
+/* Switch 开关组件 */
+.shadow-switch {
+  position: relative;
+  display: inline-block;
+  width: 48px;
+  height: 24px;
+  border: none;
+  outline: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border-radius: 12px;
+  background-image: var(--shadow-button-background-gradient);
+  box-shadow: var(--shadow-button-shadow);
+  --shadow-button-background-gradient: linear-gradient(0deg, #e2e8f0, #f8fafc);
+  --shadow-button-shadow: 2px 2px 5px 0 #3763aa1c, -1px -1px 0px 0 #fff;
+  appearance: none;
+}
+
+.shadow-switch:checked {
+  background-image: linear-gradient(0deg, #22c55e, #16a34a);
+  box-shadow: inset 2px 2px 5px 0 #15803d33, -1px -1px 0px 0 #fff;
+}
+
+.shadow-switch::before {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background-image: linear-gradient(145deg, #fff, #f3f5f8);
+  box-shadow: 1px 1px 3px 0 rgba(0,0,0,0.2), -0.5px -0.5px 1px 0 rgba(255,255,255,0.8);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  transform: translateX(0);
+}
+
+.shadow-switch:checked::before {
+  transform: translateX(24px);
+  background-image: linear-gradient(145deg, #fff, #f0fff4);
+}
+
+/* Switch 小尺寸变体 */
+.shadow-switch-sm {
+  width: 36px;
+  height: 18px;
+  border-radius: 9px;
+  --shadow-button-shadow: 1.5px 1.5px 4px 0 #3763aa1c, -0.5px -0.5px 0px 0 #fff;
+}
+
+.shadow-switch-sm::before {
+  width: 14px;
+  height: 14px;
+}
+
+.shadow-switch-sm:checked::before {
+  transform: translateX(18px);
+}
+
+/* Switch 大尺寸变体 */
+.shadow-switch-lg {
+  width: 64px;
+  height: 32px;
+  border-radius: 16px;
+  --shadow-button-shadow: 3px 3px 6px 0 #3763aa1c, -1.5px -1.5px 0px 0 #fff;
+}
+
+.shadow-switch-lg::before {
+  width: 28px;
+  height: 28px;
+}
+
+.shadow-switch-lg:checked::before {
+  transform: translateX(32px);
+}
+
+/* Toast 通知组件 */
+.shadow-toast {
+  position: relative;
+  padding: 16px 20px;
+  border-radius: 12px;
+  border: none;
+  background-image: linear-gradient(135deg, #fff, #f8fafc);
+  box-shadow: 4px 4px 12px 0 #3763aa20, -2px -2px 4px 0 #fff;
+  color: #1f2937;
+  font-size: 14px;
+  line-height: 1.5;
+  min-width: 320px;
+  max-width: 480px;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Toast 状态变体 */
+.shadow-toast.success {
+  background-image: linear-gradient(135deg, #f0fff4, #dcfce7);
+  border-left: 4px solid #22c55e;
+}
+
+.shadow-toast.error {
+  background-image: linear-gradient(135deg, #fef2f2, #fecaca);
+  border-left: 4px solid #ef4444;
+}
+
+.shadow-toast.warning {
+  background-image: linear-gradient(135deg, #fffbeb, #fed7aa);
+  border-left: 4px solid #f59e0b;
+}
+
+.shadow-toast.info {
+  background-image: linear-gradient(135deg, #eff6ff, #dbeafe);
+  border-left: 4px solid #3b82f6;
+}
+
+/* Toast 动画 */
+.shadow-toast[data-state="open"] {
+  animation: toast-slide-in 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.shadow-toast[data-state="closed"] {
+  animation: toast-slide-out 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes toast-slide-in {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes toast-slide-out {
+  from {
+    transform: translateX(0);
+    opacity: 1;
+  }
+  to {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+}
+
+/* 表格样式 */
+.shadow-table-container {
+  padding: 20px;
+  border-radius: 12px;
+  background-image: linear-gradient(135deg, #fff, #f8fafc);
+  box-shadow: 4px 4px 16px 0 #3763aa18, -2px -2px 6px 0 #fff;
+  transition: all 0.3s ease;
+}
+
+.shadow-table-container:hover {
+  box-shadow: 6px 6px 20px 0 #3763aa20, -3px -3px 8px 0 #fff;
+}
+
+.shadow-table {
+  width: 100%;
+  background: transparent;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.shadow-table-header {
+  background-image: linear-gradient(135deg, #f8fafc, #f1f5f9);
+  border-radius: 8px 8px 0 0;
+  box-shadow: inset 0 1px 3px 0 rgba(0, 0, 0, 0.1);
+}
+
+.shadow-table-header th {
+  padding: 12px 16px;
+  text-align: left;
+  font-weight: 600;
+  font-size: 14px;
+  color: #374151;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.shadow-table-row {
+  transition: all 0.2s ease;
+  border-bottom: 1px solid #f3f4f6;
+}
+
+.shadow-table-row:hover {
+  background-image: linear-gradient(135deg, rgba(59, 130, 246, 0.05), rgba(99, 102, 241, 0.05));
+  box-shadow: inset 0 1px 3px 0 rgba(59, 130, 246, 0.1);
+}
+
+.shadow-table-cell {
+  padding: 12px 16px;
+  font-size: 14px;
+  color: #374151;
+  vertical-align: middle;
+}
+
+/* 表格尺寸变体 */
+.shadow-table-sm .shadow-table-header th,
+.shadow-table-sm .shadow-table-cell {
+  padding: 8px 12px;
+  font-size: 12px;
+}
+
+.shadow-table-lg .shadow-table-header th,
+.shadow-table-lg .shadow-table-cell {
+  padding: 16px 20px;
+  font-size: 16px;
+}
+
+/* 图表容器样式 */
+.shadow-chart {
+  padding: 20px;
+  border-radius: 12px;
+  background-image: linear-gradient(135deg, #fff, #f8fafc);
+  box-shadow: 4px 4px 16px 0 #3763aa18, -2px -2px 6px 0 #fff;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.shadow-chart:hover {
+  box-shadow: 6px 6px 20px 0 #3763aa20, -3px -3px 8px 0 #fff;
+  transform: translateY(-2px);
+}
+
+.shadow-chart .chart-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: #1f2937;
+  margin-bottom: 16px;
+  text-align: center;
+}
